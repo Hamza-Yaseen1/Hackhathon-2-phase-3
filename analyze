@@ -1,0 +1,119 @@
+# Project Analysis & Setup Guide
+
+This project is a full-stack AI-powered Todo application consisting of a **FastAPI backend** and a **Next.js frontend**.
+
+## 1. Prerequisites (System Requirements)
+
+Before starting, ensure you have the following installed on your system:
+
+*   **Python 3.12+**: Required for the backend.
+*   **Node.js 18+**: Required for the frontend.
+*   **PostgreSQL**: A running PostgreSQL database (or a cloud provider like NeonDB).
+*   **Package Managers (Recommended)**:
+    *   `uv` for Python (optional, but highly recommended by project docs).
+    *   `pnpm` for Node.js (optional, `npm` also works).
+
+---
+
+## 2. Backend Setup
+
+The backend handles the API, database interactions, and AI logic.
+
+### **Step 2.1: Navigation**
+Open your terminal and navigate to the `backend` directory:
+```bash
+cd backend
+```
+
+### **Step 2.2: Installation**
+Install the required Python dependencies.
+*   **Option A (Using `uv` - Recommended):**
+    ```bash
+    uv sync
+    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+    ```
+*   **Option B (Using `pip`):**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+### **Step 2.3: Environment Configuration**
+You need to create a `.env` file to store secrets and configuration.
+
+1.  **Create the file**: Create a new file named `.env` inside the `backend/` directory.
+2.  **Copy template**: You can copy the contents of `.env.example`.
+3.  **Required Variables**: Fill in the following variables in your `.env` file:
+
+| Variable | Description | Example Value |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | Connection string for your PostgreSQL database. | `postgresql://user:pass@localhost:5432/todo_db` |
+| `SECRET_KEY` | A long, random string for security/JWT. | `your-super-secret-key-123` |
+| `GEMINI_API_KEY` | **Critical for AI Features.** API key from Google AI Studio. | `AIzaSy...` |
+| `FRONTEND_URL` | URL where your frontend runs (for CORS). | `http://localhost:3000` |
+| `DEBUG` | Enable debug mode (useful for dev). | `True` |
+| `GITHUB_CLIENT_ID` | (Optional) Client ID for GitHub OAuth. | `Ov23...` |
+| `GITHUB_CLIENT_SECRET`| (Optional) Client Secret for GitHub OAuth. | `...` |
+| `GOOGLE_CLIENT_ID` | (Optional) Client ID for Google OAuth. | `...apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET`| (Optional) Client Secret for Google OAuth. | `...` |
+
+**Note:** The `GEMINI_API_KEY` is mentioned in the `README.md` as required for the AI assistant, even if it's missing from `.env.example`.
+
+### **Step 2.4: Running the Backend**
+Start the server using `uvicorn`:
+```bash
+uvicorn main:app --reload --port 8000
+```
+The API will be available at `http://localhost:8000`.
+
+---
+
+## 3. Frontend Setup
+
+The frontend is a Next.js application providing the Chat UI.
+
+### **Step 3.1: Navigation**
+Open a **new** terminal window and navigate to the `frontend` directory:
+```bash
+cd frontend
+```
+
+### **Step 3.2: Installation**
+Install the Node.js dependencies.
+*   **Option A (Using `pnpm` - Recommended):**
+    ```bash
+    pnpm install
+    ```
+*   **Option B (Using `npm`):**
+    ```bash
+    npm install
+    ```
+
+### **Step 3.3: Environment Configuration**
+1.  **Create the file**: Create a new file named `.env` inside the `frontend/` directory.
+2.  **Required Variables**:
+
+| Variable | Description | Value |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | URL of your running backend API. | `http://localhost:8000/api` |
+
+### **Step 3.4: Running the Frontend**
+Start the development server:
+*   **Using `pnpm`**: `pnpm dev`
+*   **Using `npm`**: `npm run dev`
+
+The application will be available at `http://localhost:3000`.
+
+---
+
+## 4. Database Setup
+
+*   The project uses **SQLModel**.
+*   Tables are **automatically created** when the backend starts, provided the `DATABASE_URL` in `backend/.env` is correct and the database exists.
+*   Ensure your PostgreSQL server is running and the database (e.g., `todo_db`) is created.
+
+## 5. Summary of Important Files
+
+*   **backend/.env**: Stores database credentials and API keys. **(You must create this)**
+*   **frontend/.env**: Stores the API URL. **(You must create this)**
+*   **backend/main.py**: Entry point for the backend.
+*   **frontend/app/page.tsx**: Main page of the frontend.
